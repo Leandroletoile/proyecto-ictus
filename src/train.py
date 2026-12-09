@@ -1,26 +1,18 @@
-﻿"""Entrena el baseline y muestra metricas en validacion. Ejecutar: python -m src.train"""
+"""Entrena el baseline (regresion logistica) y muestra metricas en validacion.
+
+Ejecutar: python -m src.train
+"""
 import joblib
-import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import classification_report, roc_auc_score
-from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
-from src.preprocesado import TARGET, construir_preprocesador, preprocesar
-
-RUTA_DATOS = "data/stroke_dataset.csv"
-SEMILLA = 42
+from src.datos import cargar_y_dividir
+from src.evaluacion import metricas
+from src.preprocesado import construir_preprocesador
 
 
 def main():
-    df = pd.read_csv(RUTA_DATOS)
-    X, y = preprocesar(df), df[TARGET]
-
-    # 60% train / 20% validacion / 20% test (el test NO se toca hasta el final)
-    X_tv, X_test, y_tv, y_test = train_test_split(
-        X, y, test_size=0.2, stratify=y, random_state=SEMILLA)
-    X_train, X_val, y_train, y_val = train_test_split(
-        X_tv, y_tv, test_size=0.25, stratify=y_tv, random_state=SEMILLA)
+    X_train, X_val, _X_test, y_train, y_val, _y_test = cargar_y_dividir()
 
     modelo = Pipeline([
         ("prep", construir_preprocesador()),
@@ -28,10 +20,11 @@ def main():
     ])
     modelo.fit(X_train, y_train)
 
-    pred = modelo.predict(X_val)
-    proba = modelo.predict_proba(X_val)[:, 1]
-    print(classification_report(y_val, pred, digits=3))
-    print("AUC-ROC (val):", round(roc_auc_score(y_val, proba), 3))
+    m = metricas(y_val, modelo.predict_proba(X_val)[:, 1], umbral=0.5)
+    print("Baseline en VALIDACION (umbral 0.5):")
+    for k in ["recall", "precision", "f1", "auc_roc"]:
+        print(f"  {k:10s} {m[k]:.3f}")
+    print(f"  matriz de confusion: tn={m['tn']} fp={m['fp']} fn={m['fn']} tp={m['tp']}")
 
     joblib.dump(modelo, "modelos/baseline.joblib")
 
