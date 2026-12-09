@@ -1,0 +1,34 @@
+{
+  "umbral": 0.5837997794151306,
+  "recall_min": 0.8,
+  "semilla": 42,
+  "epocas_entrenadas": 28,
+  "params": {
+    "unidades": [
+      32,
+      16
+    ],
+    "dropout": 0.3,
+    "l2": 0.0001,
+    "lr": 0.001,
+    "batch_size": 64,
+    "epochs": 200,
+    "paciencia": 15
+  },
+  "class_weight": {
+    "0": 0.5262416343783022,
+    "1": 10.026845637583893
+  },
+  "columnas_entrada": [
+    "age",
+    "avg_glucose_level",
+    "bmi",
+    "hypertension",
+    "heart_disease",
+    "gender",
+    "ever_married",
+    "work_type",
+    "Residence_type",
+    "smoking_status"
+  ]
+}
