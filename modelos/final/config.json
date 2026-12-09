@@ -1,0 +1,23 @@
+{
+  "nombre": "logreg_C1",
+  "tipo": "logreg",
+  "umbral": 0.5422381161039195,
+  "recall_min": 0.8,
+  "semilla": 42,
+  "params": {
+    "tipo": "logreg",
+    "C": 1.0
+  },
+  "columnas_entrada": [
+    "age",
+    "avg_glucose_level",
+    "bmi",
+    "hypertension",
+    "heart_disease",
+    "gender",
+    "ever_married",
+    "work_type",
+    "Residence_type",
+    "smoking_status"
+  ]
+}
