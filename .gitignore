@@ -5,3 +5,6 @@ __pycache__/
 .env
 data/*.csv
 mlruns/
+mlflow.db
+mlartifacts/
+modelos/_experimentos/
