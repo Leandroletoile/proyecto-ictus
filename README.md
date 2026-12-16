@@ -27,7 +27,7 @@ La red neuronal con Keras no mejoró al baseline, por lo que se elige el modelo 
 
 ## 3. Datos
 
-- Fichero: `data/stroke_dataset.csv` (Stroke Dataset de Kaggle: **[COMPLETAR: enlace al dataset en Kaggle]**).
+- Fichero: `data/stroke_dataset.csv` (Stroke Dataset de Kaggle: [Stroke Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset)).
 - 4981 pacientes y 11 columnas: `gender`, `age`, `hypertension`, `heart_disease`, `ever_married`, `work_type`, `Residence_type`, `avg_glucose_level`, `bmi`, `smoking_status` y el target `stroke`.
 - El 4,98 % de los pacientes tiene `stroke = 1`.
 - El CSV **no se sube al repositorio** (`.gitignore`): hay que descargarlo y guardarlo en `data/`.
@@ -213,7 +213,7 @@ La respuesta incluye `prediccion` (1 = clasificado como ictus), `riesgo` (alto o
 
 - **Repositorio con ramas:** cada hito se desarrolla en una rama `feature/*` (`estructura-inicial`, `eda`, `red-neuronal`, `mlflow`, `api`, `evaluacion-final`) y se integra en `main` mediante Pull Request.
 - **Commits:** mensajes descriptivos con prefijos (`feat:`, `docs:`).
-- **Tablero Kanban:** **[COMPLETAR: enlace al tablero]**.
+- **Tablero Kanban:** https://github.com/users/Leandroletoile/projects/1.
 
 ## 13. Estado y mejoras futuras
 
